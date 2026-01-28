@@ -1,0 +1,49 @@
+{
+  "name": "Example Recipe - Product Page Scraping",
+  "description": "Demonstrates common browser automation actions",
+  "url": "https://example.com/products",
+  "actions": [
+    {
+      "type": "navigate",
+      "url": "https://example.com/products"
+    },
+    {
+      "type": "wait",
+      "selector": ".product-list",
+      "timeout": 5000
+    },
+    {
+      "type": "screenshot",
+      "name": "product-list",
+      "fullPage": true
+    },
+    {
+      "type": "extract",
+      "name": "products",
+      "selector": ".product-item",
+      "fields": {
+        "title": ".product-title",
+        "price": ".product-price",
+        "image": ".product-image@src"
+      }
+    },
+    {
+      "type": "scroll",
+      "direction": "down",
+      "amount": 800
+    },
+    {
+      "type": "click",
+      "selector": "button.load-more"
+    },
+    {
+      "type": "wait",
+      "duration": 2000
+    },
+    {
+      "type": "screenshot",
+      "name": "products-loaded",
+      "selector": ".product-list"
+    }
+  ]
+}
